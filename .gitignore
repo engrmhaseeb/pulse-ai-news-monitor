@@ -1,0 +1,64 @@
+
+# ==========================================
+# PULSE - AI NEWS MONITOR
+# Git Ignore Configuration
+# ==========================================
+
+# 1. Secrets and environment variables
+.env
+.env.*
+!.env.example
+
+# 2. Python virtual environments
+.venv/
+venv/
+env/
+
+# 3. Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 4. Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# 5. Generated news data and exports
+news.csv
+ai_news_results.csv
+
+# 6. IDE and editor settings
+.vscode/
+.idea/
+
+# 7. Streamlit local secrets
+.streamlit/secrets.toml
+
+# 8. Temporary files and logs
+*.log
+*.tmp
+*.bak
+app_code.txt
+
+# 9. Jupyter checkpoints
+.ipynb_checkpoints/
+
+# 10. Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 11. Python packaging and build files
+build/
+dist/
+*.egg-info/
+
+# Local debugging and workspace files
+debug_sources.py
+*.code-workspace
+# Legacy command-line application
+main.py
+
+# Old documentation
+README.txt
