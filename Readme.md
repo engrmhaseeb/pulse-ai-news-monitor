@@ -1,5 +1,7 @@
 # PULSE — AI News Monitor
 
+![PULSE AI News Monitor](pulse_logo.png)
+
 **Signal Over Noise.**
 
 PULSE is an AI-powered news monitoring dashboard built with Python and Streamlit. It collects technology and AI-related news from multiple sources, extracts article content, and uses Google Gemini to generate structured summaries.
