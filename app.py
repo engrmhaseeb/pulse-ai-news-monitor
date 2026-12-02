@@ -1439,16 +1439,143 @@ else:
 
 
 # =========================================================
-# 14. FOOTER
+# 14. ABOUT PULSE
 # =========================================================
 
 st.markdown("---")
 
-st.caption(
-    "PULSE // AI NEWS MONITOR // INTELLIGENCE INTERFACE"
-)
+with st.expander("ABOUT PULSE | PROJECT INFORMATION"):
 
-st.caption(
-    "POWERED BY HACKER NEWS + BBC TECHNOLOGY + "
-    "TECHCRUNCH + MIT TECHNOLOGY REVIEW + ARS TECHNICA"
-)
+    st.markdown("### PULSE — AI News Monitor")
+
+    st.write(
+        "PULSE is a multi-source AI-powered news monitoring "
+        "application designed to help users discover, explore, "
+        "and understand emerging developments in artificial "
+        "intelligence and technology."
+    )
+
+    st.markdown("#### Key Capabilities")
+
+    st.markdown("""
+    - Multi-source technology news aggregation
+    - Topic-based news discovery and date filtering
+    - AI-powered article summarization using Google Gemini
+    - Automatic extraction of article content
+    - Article bookmarking and search history
+    - Trending keyword analysis and interactive visualizations
+    - CSV export of search results
+    """)
+
+    st.markdown("#### Technology Stack")
+
+    st.write(
+        "Python · Streamlit · Pandas · Plotly · Google Gemini API "
+        "· Hacker News API · RSS Feeds · SQLite"
+    )
+
+    st.markdown("#### Developer")
+
+    st.write("Muhammad Haseeb Khan")
+
+    st.caption(
+        "AI/ML Engineer | Educator | Project Developer"
+    )
+
+    st.markdown(
+        "[LinkedIn](https://www.linkedin.com/in/"
+        "muhammad-haseeb-khan-8a13473a6/) · "
+        "[GitHub](https://github.com/engrmhaseeb)"
+    )
+
+
+
+# =========================================================
+# 15. PROFESSIONAL FOOTER
+# =========================================================
+
+st.markdown("---")
+
+st.html("""
+<div style="
+    background: linear-gradient(110deg, #10243a, #11172d);
+    border: 1px solid rgba(72, 229, 194, 0.30);
+    border-radius: 14px;
+    padding: 30px 20px;
+    margin-top: 15px;
+    text-align: center;
+    font-family: Inter, sans-serif;
+">
+
+    <div style="
+        color: #48e5c2;
+        font-family: monospace;
+        font-size: 12px;
+        font-weight: bold;
+        letter-spacing: 4px;
+        margin-bottom: 20px;
+    ">
+        PULSE | AI NEWS MONITOR
+    </div>
+
+    <div style="
+        color: #f1f7ff;
+        font-size: 19px;
+        font-weight: 700;
+        margin-bottom: 7px;
+    ">
+        Muhammad Haseeb Khan
+    </div>
+
+    <div style="
+        color: #9aafc9;
+        font-size: 13px;
+        margin-bottom: 20px;
+    ">
+        AI/ML Engineer | Educator
+    </div>
+
+    <div style="
+        color: #48e5c2;
+        font-size: 12px;
+        margin-bottom: 15px;
+    ">
+        Designed & Developed by
+    </div>
+
+    <div style="
+        font-size: 13px;
+        margin-bottom: 22px;
+    ">
+        <a href="https://www.linkedin.com/in/muhammad-haseeb-khan-8a13473a6/"
+           target="_blank"
+           style="color: #48e5c2; text-decoration: none; margin: 0 12px;">
+            LinkedIn
+        </a>
+
+        <a href="https://github.com/engrmhaseeb"
+           target="_blank"
+           style="color: #48e5c2; text-decoration: none; margin: 0 12px;">
+            GitHub
+        </a>
+
+        <a href="https://pulse-ai-news-monitor.streamlit.app/"
+           target="_blank"
+           style="color: #48e5c2; text-decoration: none; margin: 0 12px;">
+            Live Demo
+        </a>
+    </div>
+
+    <div style="
+        border-top: 1px solid rgba(89, 139, 183, 0.20);
+        padding-top: 17px;
+        color: #7187a3;
+        font-family: monospace;
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    ">
+        BUILT WITH PYTHON | STREAMLIT | GOOGLE GEMINI
+    </div>
+
+</div>
+""")
