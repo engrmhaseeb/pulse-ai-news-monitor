@@ -94,37 +94,55 @@ PULSE combines Python-based API integration, web content extraction, generative 
 
 ---
 
+## System Architecture
+
+PULSE uses a modular pipeline to collect technology news, process articles, generate AI summaries, and display insights through an interactive dashboard.
+
+### Architecture Diagram
 
 ```mermaid
-flowchart TD
-    A["News Sources<br/>Hacker News, BBC, TechCrunch,<br/>MIT Technology Review, Ars Technica"]
-    B["News Collection<br/>API and RSS Integration"]
-    C["Article Processing<br/>Trafilatura Extraction"]
-    D["AI Summarization<br/>Google Gemini"]
-    E["Structured Summary<br/>Key Points and Insights"]
-    F["SQLite Database<br/>Summary Caching"]
-    G["Streamlit Dashboard"]
-    H["Analytics, Bookmarks,<br/>Search History and CSV Export"]
-
-    A --> B
-    B --> C
-    C --> D
-    D --> E
-    E --> F
-    E --> G
+flowchart LR
+    A["NEWS SOURCES"] --> B["DATA COLLECTION"]
+    B --> C["ARTICLE EXTRACTION"]
+    C --> D["GEMINI AI"]
+    D --> E["AI SUMMARIES"]
+    E --> F["SQLITE DATABASE"]
+    E --> G["STREAMLIT APP"]
     F --> G
-    G --> H
+    G --> H["ANALYTICS & EXPORT"]
 
-    classDef source fill:#e0f2fe,stroke:#0284c7,color:#0c2340,stroke-width:2px;
-    classDef process fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px;
-    classDef ai fill:#f3e8ff,stroke:#9333ea,color:#3b0764,stroke-width:2px;
-    classDef output fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px;
-
-    class A source;
-    class B,C process;
-    class D,E ai;
-    class F,G,H output;
+    style A fill:#dbeafe,stroke:#2563eb,color:#111827
+    style B fill:#dcfce7,stroke:#16a34a,color:#111827
+    style C fill:#dcfce7,stroke:#16a34a,color:#111827
+    style D fill:#f3e8ff,stroke:#9333ea,color:#111827
+    style E fill:#f3e8ff,stroke:#9333ea,color:#111827
+    style F fill:#fef3c7,stroke:#d97706,color:#111827
+    style G fill:#fef3c7,stroke:#d97706,color:#111827
+    style H fill:#fef3c7,stroke:#d97706,color:#111827
 ```
+
+### Architecture Components
+
+| Component | Technology | Purpose |
+|---|---|---|
+| News Sources | Hacker News, BBC, TechCrunch, MIT Technology Review, Ars Technica | Collect technology news |
+| Data Collection | APIs and RSS | Fetch news articles |
+| Article Extraction | Trafilatura | Extract article content |
+| AI Engine | Google Gemini API | Generate AI-powered summaries |
+| Database | SQLite | Cache summaries, bookmarks, and search history |
+| Frontend | Streamlit | Display news and summaries |
+| Analytics | Python and Pandas | Analyze news and trends |
+| Export | CSV | Download article data |
+
+### Data Processing Workflow
+
+1. Collect news from multiple sources.
+2. Extract and clean article content.
+3. Generate summaries using Google Gemini.
+4. Cache summaries and user data in SQLite.
+5. Display articles and summaries in Streamlit.
+6. Provide analytics, bookmarks, search history, and CSV export.
+
 
 
 ### Workflow Explanation
