@@ -3,16 +3,23 @@ import os
 import json
 import time
 
+import streamlit as st
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
-
-# Load environment variables
+# Load local environment variables
 load_dotenv()
 
-API_KEY = os.getenv("GEMINI_API_KEY")
+# Read API key from Streamlit Cloud secrets,
+# or fall back to the local .env file.
+try:
+    API_KEY = st.secrets["GEMINI_API_KEY"]
+except Exception:
+    API_KEY = os.getenv("GEMINI_API_KEY")
+
 MODEL_NAME = "gemini-3.5-flash-lite"
+
 
 
 def summarize_article(article, article_text=None):
