@@ -1,5 +1,4 @@
-
-<div align="center">
+ <div align="center">
 
 # PULSE — AI News Monitor
 
@@ -14,20 +13,21 @@
 
 </div>
 
----
-
-
 ![PULSE AI News Monitor](pulse_logo.png)
 
-
+---
 
 ## Overview
 
-PULSE brings technology and AI-related news from multiple sources into one dashboard. It retrieves articles, extracts readable content, and uses Google Gemini to generate structured AI-powered summaries.
+PULSE is an AI-powered technology news monitoring application that brings information from multiple technology news sources into one interactive dashboard.
+
+It collects articles through APIs and RSS feeds, extracts readable article content, and uses Google Gemini to generate structured summaries, key points, and explanations of why an article matters.
 
 The goal is simple: **spend less time searching and more time understanding what matters.**
 
-</div>
+PULSE combines Python-based API integration, web content extraction, generative AI, data processing, and interactive visualization in a single application.
+
+**Live Application:** https://pulse-ai-news-monitor.streamlit.app/
 
 ---
 
@@ -55,36 +55,42 @@ The goal is simple: **spend less time searching and more time understanding what
 
 ---
 
-
 ## Features
 
 ### 📰 Multi-Source News Aggregation
-- Collect technology and AI-related news from multiple sources.
+
+- Collects technology and AI-related news from multiple sources.
 - Integrates Hacker News Algolia API and RSS feeds.
-- Supports multiple topic searches and date filtering.
-- Sort and limit retrieved articles.
+- Supports multiple topic searches.
+- Provides date filtering and article sorting.
+- Allows users to control the number of retrieved articles.
 
 ### 🤖 AI-Powered Article Summarization
+
 - Uses Google Gemini to generate article summaries.
-- Extracts key points and explains why each article matters.
+- Extracts important key points.
+- Explains why an article matters.
 - Identifies relevant topics from article content.
 - Uses full article text when available, with RSS descriptions as a fallback.
 
 ### 📊 News Analytics
+
 - Visualizes article distribution across news sources.
 - Identifies trending keywords and topics.
 - Provides insights into retrieved articles.
+- Uses interactive data visualizations.
 
 ### 🔖 Personal News Management
+
 - Bookmark interesting articles.
 - Maintain search history.
 - Export article data to CSV.
 
 ### ⚡ Performance and Data Management
+
 - Extracts readable article content using Trafilatura.
 - Stores generated summaries in SQLite for caching.
 - Uses Streamlit caching to improve application responsiveness.
-
 
 ---
 
@@ -98,10 +104,10 @@ flowchart TD
     B["News Collection<br/>API and RSS Integration"]
     C["Article Processing<br/>Trafilatura Extraction"]
     D["AI Summarization<br/>Google Gemini"]
-    E["Summary and Key Points"]
-    F["SQLite Database<br/>Summary Caching"]
+    E["Structured Summary<br/>Key Points and Insights"]
+    F["SQLite<br/>Summary Caching"]
     G["Streamlit Dashboard"]
-    H["Analytics, Bookmarks<br/>Search History and CSV Export"]
+    H["Analytics, Bookmarks,<br/>Search History and CSV Export"]
 
     A --> B
     B --> C
@@ -113,21 +119,32 @@ flowchart TD
     G --> H
 ```
 
+### Workflow Explanation
+
+1. **News Collection:** Retrieves articles from Hacker News and technology RSS feeds.
+2. **Article Processing:** Extracts readable content from article webpages using Trafilatura.
+3. **AI Summarization:** Sends available article content to Google Gemini for summarization.
+4. **Structured Output:** Generates summaries, key points, and explanations of article relevance.
+5. **Caching:** Stores generated summaries in SQLite to avoid unnecessary repeated processing.
+6. **Presentation:** Displays articles, summaries, and analytical information through Streamlit.
+
+---
+
 ## Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| **Python 3.11** | Core programming language |
-| **Streamlit** | Interactive web application and dashboard |
-| **Google Gemini API** | AI-powered article summarization |
-| **Hacker News Algolia API** | News search and retrieval |
-| **RSS / Feedparser** | Collecting articles from technology news feeds |
-| **Trafilatura** | Extracting readable article content |
-| **SQLite** | Persistent local storage and summary caching |
-| **Pandas** | Data processing and CSV export |
-| **Plotly** | Interactive data visualizations |
-| **Requests** | HTTP requests and API communication |
-| **Python-dotenv** | Local environment variable management |
+| Python 3.11 | Core programming language |
+| Streamlit | Interactive web application and dashboard |
+| Google Gemini API | AI-powered article summarization |
+| Hacker News Algolia API | News search and retrieval |
+| RSS / Feedparser | Collecting articles from news feeds |
+| Trafilatura | Extracting readable article content |
+| SQLite | Local database and summary caching |
+| Pandas | Data processing and CSV export |
+| Plotly | Interactive data visualizations |
+| Requests | HTTP requests and API communication |
+| Python-dotenv | Local environment variable management |
 
 ### Core Python Libraries
 
@@ -137,7 +154,10 @@ flowchart TD
 - `pandas` — Data manipulation
 - `plotly` — Interactive charts
 - `streamlit` — Dashboard development
+- `requests` — HTTP communication
+- `python-dotenv` — Environment configuration
 
+---
 
 ## Project Structure
 
@@ -153,16 +173,23 @@ pulse-ai-news-monitor/
 ├── news_manager.py
 ├── rss_api.py
 ├── summarizer.py
-├── pulse_logo.png
 │
+├── pulse_logo.png
+├── Readme.md
 ├── requirements.txt
-├── README.md
 ├── .gitignore
-└── .env.example
+│
+└── screenshots/
+    ├── About_pulse.JPG
+    ├── ai_article_summary.JPG
+    ├── analyatical_dashboard.JPG
+    ├── articles.JPG
+    └── dashboard.JPG
 ```
 
-The application creates `news_monitor.db` automatically when it runs.
+**Note:** The application creates its SQLite database (`news_monitor.db`) automatically when it runs. The database file contains runtime data and is not required in the GitHub repository.
 
+---
 
 ## Installation and Setup
 
@@ -227,18 +254,42 @@ http://localhost:8501
 
 ### 6. Cloud Deployment
 
-PULSE is also deployed on Streamlit Community Cloud.
+PULSE is deployed using Streamlit Community Cloud.
 
-[Open Live Application](https://pulse-ai-news-monitor.streamlit.app/)
+[Open PULSE Live Application](https://pulse-ai-news-monitor.streamlit.app/)
 
-For cloud deployment, configure `GEMINI_API_KEY` in the application's Streamlit Secrets settings.
+For cloud deployment, configure the `GEMINI_API_KEY` in the application's Streamlit Secrets settings:
+
+```toml
+GEMINI_API_KEY = "your_gemini_api_key"
+```
+
+Do not publish your actual API key in the repository.
+
+---
 
 ## How to Use
 
-1. Open the PULSE dashboard.
-2. Enter one or more topics in the search field
+1. Open the PULSE application.
+2. Enter one or more technology or AI-related topics in the search field.
+3. Select the available search and date-filtering options.
+4. Run the search to retrieve matching articles.
+5. Browse articles from the integrated news sources.
+6. Open an article to access its AI-powered summary when summarization is available.
+7. Review the generated summary, key points, and explanation of why the article matters.
+8. Bookmark articles you want to revisit.
+9. Explore analytics, source distribution, and trending keywords.
+10. Access previous searches through search history.
+11. Export article data to CSV when needed.
 
+---
 
+## Security and Configuration
+
+- Store API keys in local environment variables or Streamlit Secrets.
+- Keep `.env` out of version control.
+- Do not upload personal API keys or credentials.
+- Keep local database files and virtual environments out of the public repository.
 
 ---
 
@@ -249,7 +300,7 @@ AI/ML Engineer | Educator
 
 I have an academic background in Electrical Engineering and Artificial Intelligence, with interests in machine learning, deep learning, computer vision, and practical AI applications.
 
-PULSE was developed as a hands-on project to explore Python-based API integration, news aggregation, AI-powered text summarization, data processing, and interactive dashboard development.
+PULSE was developed as a hands-on project to explore Python-based API integration, news aggregation, AI-powered text summarization, data processing, database management, and interactive dashboard development.
 
 ### Connect with Me
 
@@ -262,4 +313,15 @@ PULSE was developed as a hands-on project to explore Python-based API integratio
 
 - [Google Gemini](https://ai.google.dev/) for AI-powered summarization.
 - [Streamlit](https://streamlit.io/) for the interactive application framework.
-- [Hacker News](https://news.ycombinator.com/) and the integrated technology news sources for news content.
+- [Hacker News](https://news.ycombinator.com/) for news search capabilities.
+- [BBC Technology](https://www.bbc.com/news/technology), [TechCrunch](https://techcrunch.com/), [MIT Technology Review](https://www.technologyreview.com/), and [Ars Technica](https://arstechnica.com/) for technology news content.
+
+---
+
+<div align="center">
+
+**PULSE — Signal Over Noise.**
+
+Built with Python, Streamlit, and Google Gemini.
+
+</div>
