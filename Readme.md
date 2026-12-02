@@ -94,9 +94,6 @@ PULSE combines Python-based API integration, web content extraction, generative 
 
 ---
 
-## System Architecture
-
-PULSE follows a modular news-processing workflow:
 
 ```mermaid
 flowchart TD
@@ -105,7 +102,7 @@ flowchart TD
     C["Article Processing<br/>Trafilatura Extraction"]
     D["AI Summarization<br/>Google Gemini"]
     E["Structured Summary<br/>Key Points and Insights"]
-    F["SQLite<br/>Summary Caching"]
+    F["SQLite Database<br/>Summary Caching"]
     G["Streamlit Dashboard"]
     H["Analytics, Bookmarks,<br/>Search History and CSV Export"]
 
@@ -117,7 +114,18 @@ flowchart TD
     E --> G
     F --> G
     G --> H
+
+    classDef source fill:#e0f2fe,stroke:#0284c7,color:#0c2340,stroke-width:2px;
+    classDef process fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px;
+    classDef ai fill:#f3e8ff,stroke:#9333ea,color:#3b0764,stroke-width:2px;
+    classDef output fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px;
+
+    class A source;
+    class B,C process;
+    class D,E ai;
+    class F,G,H output;
 ```
+
 
 ### Workflow Explanation
 
