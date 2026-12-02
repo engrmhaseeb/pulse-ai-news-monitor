@@ -16,11 +16,10 @@
 
 ---
 
-# PULSE — AI News Monitor
 
 ![PULSE AI News Monitor](pulse_logo.png)
 
-**Signal Over Noise.**
+
 
 ## Overview
 
