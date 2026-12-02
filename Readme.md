@@ -29,6 +29,32 @@ The goal is simple: **spend less time searching and more time understanding what
 
 </div>
 
+---
+
+## Application Screenshots
+
+### 1. Main Dashboard
+
+![PULSE Main Dashboard](screenshots/dashboard.JPG)
+
+### 2. About PULSE
+
+![About PULSE](screenshots/About_pulse.JPG)
+
+### 3. AI-Powered Article Summarization
+
+![AI Article Summary](screenshots/ai_article_summary.JPG)
+
+### 4. Article Feed
+
+![PULSE Articles](screenshots/articles.JPG)
+
+### 5. Analytics Dashboard
+
+![PULSE Analytics](screenshots/analyatical_dashboard.JPG)
+
+---
+
 ## Features
 
 - **Multi-source news aggregation:** Collects articles from Hacker News, BBC Technology, TechCrunch, MIT Technology Review, and Ars Technica.
